@@ -1,0 +1,61 @@
+/*
+  Tailwind CSS is primarily used via CDN in index.html.
+  This file is for custom styles, overrides, and defining the .prose typography for readability.
+*/
+
+/* --- Typography Readability Overrides (.prose) --- */
+.prose {
+  /* Set a base text color for all prose content to reduce repetition in child selectors */
+  color: black;
+}
+
+.prose h1 {
+  @apply text-3xl font-bold mb-4; 
+}
+
+.prose h2 {
+  @apply text-2xl font-black mb-3;
+}
+
+.prose h3 {
+  @apply text-xl font-medium mb-2;
+}
+
+.prose p {
+  @apply leading-relaxed mb-4;
+}
+
+.prose ul, .prose ol {
+  @apply list-inside pl-5 mb-4; 
+}
+
+.prose ul li {
+  @apply list-disc mb-2;
+}
+
+.prose ol li {
+  @apply list-decimal mb-2;
+}
+
+.prose strong {
+  @apply font-bold;
+}
+
+.prose em {
+  @apply italic;
+}
+
+.prose code {
+  /* text-pink-700 se mora zadržati za specifičnu boju */
+  @apply bg-gray-200 px-1 py-0.5 rounded text-sm font-mono text-pink-700;
+}
+
+.prose pre {
+  @apply bg-gray-100 p-3 rounded-md text-sm font-mono overflow-auto;
+}
+
+/* --- Form Element Transition (UX Enhancement) --- */
+input, select, textarea {
+  /* Skraćena tranzicija sintaksa */
+  transition: 0.2s ease-in-out;
+}

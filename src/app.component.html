@@ -1,0 +1,215 @@
+<div class="container mx-auto p-6 bg-white shadow-lg rounded-lg max-w-4xl">
+  <h1 class="text-4xl font-extrabold text-center mb-8 text-indigo-700">RarámuriStrive AI Running Coach 🏃💨</h1>
+
+  <form [formGroup]="runnerForm" (ngSubmit)="generatePlan()" class="space-y-6 mb-10 p-6 border border-gray-200 rounded-md bg-gray-50">
+    <div>
+      <label for="currentLevel" class="block text-sm font-medium text-gray-700">Vaša trenutna razina:</label>
+      <select id="currentLevel" formControlName="currentLevel"
+              class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md shadow-sm">
+        <option value="Beginner">Početnik</option>
+        <option value="Intermediate">Srednji</option>
+        <option value="Advanced">Napredni</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="targetRace" class="block text-sm font-medium text-gray-700">Ciljana utrka:</label>
+      <select id="targetRace" formControlName="targetRace"
+              class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md shadow-sm">
+        <option value="5k">5k</option>
+        <option value="10k">10k</option>
+        <option value="Half-Marathon">Polumaraton</option>
+        <option value="Marathon">Maraton</option>
+        <option value="Ultra-Marathon">Ultramaraton</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="weeklyMileage" class="block text-sm font-medium text-gray-700">Trenutna tjedna kilometraža (km):</label>
+      <input type="number" id="weeklyMileage" formControlName="weeklyMileage"
+             class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+             placeholder="npr. 30">
+      @if (runnerForm.get('weeklyMileage')?.invalid && runnerForm.get('weeklyMileage')?.touched) {
+        <div class="mt-1 text-sm text-red-600">
+          @if (runnerForm.get('weeklyMileage')?.hasError('required')) {
+            <p>Tjedna kilometraža je obavezna.</p>
+          }
+          @if (runnerForm.get('weeklyMileage')?.hasError('min')) {
+            <p>Minimalna tjedna kilometraža je 10 km.</p>
+          }
+          @if (runnerForm.get('weeklyMileage')?.hasError('max')) {
+            <p>Maksimalna tjedna kilometraža je 200 km.</p>
+          }
+        </div>
+      }
+    </div>
+
+    <div>
+      <label for="longRunDistance" class="block text-sm font-medium text-gray-700">Najduže trčanje (km):</label>
+      <input type="number" id="longRunDistance" formControlName="longRunDistance"
+             class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+             placeholder="npr. 10">
+      @if (runnerForm.get('longRunDistance')?.invalid && runnerForm.get('longRunDistance')?.touched) {
+        <div class="mt-1 text-sm text-red-600">
+          @if (runnerForm.get('longRunDistance')?.hasError('required')) {
+            <p>Najduže trčanje je obavezno.</p>
+          }
+          @if (runnerForm.get('longRunDistance')?.hasError('min')) {
+            <p>Minimalna duljina najdužeg trčanja je 5 km.</p>
+          }
+          @if (runnerForm.get('longRunDistance')?.hasError('max')) {
+            <p>Maksimalna duljina najdužeg trčanja je 100 km.</p>
+          }
+        </div>
+      }
+    </div>
+
+    <div>
+      <label for="targetPace" class="block text-sm font-medium text-gray-700">Ciljani tempo:</label>
+      <input type="text" id="targetPace" formControlName="targetPace"
+             class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+             placeholder="npr. 5:45 min/km">
+      @if (runnerForm.get('targetPace')?.invalid && runnerForm.get('targetPace')?.touched) {
+        <div class="mt-1 text-sm text-red-600">
+          @if (runnerForm.get('targetPace')?.hasError('required')) {
+            <p>Ciljani tempo je obavezan.</p>
+          }
+          @if (runnerForm.get('targetPace')?.hasError('pattern')) {
+            <p>Unesite tempo u formatu MM:SS min/km (npr. 5:45 min/km).</p>
+          }
+        </div>
+      }
+    </div>
+
+    <div>
+      <label for="injuryHistory" class="block text-sm font-medium text-gray-700">Povijest ozljeda (ako postoji):</label>
+      <textarea id="injuryHistory" formControlName="injuryHistory" rows="3"
+                class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                placeholder="npr. Blagi problemi s koljenom prije 6 mjeseci."></textarea>
+    </div>
+
+    <div>
+      <label for="preferredTechniques" class="block text-sm font-medium text-gray-700">Preferirane tehnike/fokus:</label>
+      <select multiple id="preferredTechniques" formControlName="preferredTechniques"
+              class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md shadow-sm h-32">
+        <option value="Bosonogo trčanje">Bosonogo trčanje</option>
+        <option value="Asinkrono disanje">Asinkrono disanje</option>
+        <option value="Tarahumara tehnike">Tarahumara tehnike</option>
+        <option value="Snaga i otpornost">Snaga i otpornost (Apačko trčanje)</option>
+        <option value="Optimizacija VO2 max">Optimizacija VO2 max</option>
+        <option value="Prevencija ozljeda">Prevencija ozljeda</option>
+        <option value="Mentalna izdržljivost">Mentalna izdržljivost</option>
+      </select>
+      <p class="mt-1 text-xs text-gray-500">Držite CTRL/CMD za odabir više opcija.</p>
+    </div>
+
+    <button type="submit" [disabled]="loading()"
+            class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 ease-in-out">
+      @if (loading()) {
+        <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+        </svg>
+        Generiranje plana...
+      } @else {
+        Generiraj Plan Treninga
+      }
+    </button>
+  </form>
+
+  @if (loading() && !trainingPlan() && !error()) {
+    <div class="text-center text-indigo-700 font-semibold text-lg mt-8">
+      <p>Generiram vaš personalizirani plan treninga...</p>
+      <p class="text-sm text-gray-600">Ovo može potrajati malo duže jer AI analizira sve podatke.</p>
+    </div>
+  }
+
+  @if (error()) {
+    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mt-8" role="alert">
+      <strong class="font-bold">Greška:</strong>
+      <span class="block sm:inline ml-2">{{ error() }}</span>
+    </div>
+  }
+
+  @if (trainingPlan()) {
+    <div class="mt-10 p-6 border border-gray-200 rounded-md bg-white shadow-sm">
+      <h2 class="text-3xl font-extrabold mb-6 text-center text-indigo-700">Vaš personalizirani plan treninga od RarámuriStrive!</h2>
+      <div [innerHTML]="trainingPlan()"></div>
+
+      <!-- Visual Progression Section -->
+      <div class="mt-12 pt-8 border-t border-gray-200">
+        <h3 class="text-2xl font-bold text-center mb-8 text-indigo-600">Faze Vašeg Plana Treninga</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+          <!-- Phase 1: Foundation -->
+          <div class="bg-indigo-50 p-6 rounded-xl shadow-lg border border-indigo-100 transform hover:-translate-y-2 transition-transform duration-300">
+            <div class="flex justify-center mb-4">
+              <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-md">
+                <svg class="w-8 h-8 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" />
+                </svg>
+              </div>
+            </div>
+            <h4 class="text-lg font-semibold text-indigo-800">Faza 1: Temelj</h4>
+            <p class="mt-2 text-sm text-gray-700">Izgradnja aerobne baze, jačanje zglobova i uspostavljanje rutine.</p>
+          </div>
+
+          <!-- Phase 2: Build -->
+          <div class="bg-indigo-50 p-6 rounded-xl shadow-lg border border-indigo-100 transform hover:-translate-y-2 transition-transform duration-300">
+            <div class="flex justify-center mb-4">
+              <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-md">
+                <svg class="w-8 h-8 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
+                </svg>
+              </div>
+            </div>
+            <h4 class="text-lg font-semibold text-indigo-800">Faza 2: Razvoj</h4>
+            <p class="mt-2 text-sm text-gray-700">Postupno povećanje kilometraže i uvođenje specifičnih treninga (tempo, intervali).</p>
+          </div>
+
+          <!-- Phase 3: Peak -->
+          <div class="bg-indigo-50 p-6 rounded-xl shadow-lg border border-indigo-100 transform hover:-translate-y-2 transition-transform duration-300">
+            <div class="flex justify-center mb-4">
+              <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-md">
+                 <svg class="w-8 h-8 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5L12 3m0 0l7.5 7.5M12 3v18" />
+                  </svg>
+              </div>
+            </div>
+            <h4 class="text-lg font-semibold text-indigo-800">Faza 3: Vrhunac</h4>
+            <p class="mt-2 text-sm text-gray-700">Najveći volumen i intenzitet treninga za postizanje maksimalne spreme.</p>
+          </div>
+
+          <!-- Phase 4: Taper & Race -->
+          <div class="bg-indigo-50 p-6 rounded-xl shadow-lg border border-indigo-100 transform hover:-translate-y-2 transition-transform duration-300">
+            <div class="flex justify-center mb-4">
+              <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-md">
+                <svg class="w-8 h-8 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5" />
+                </svg>
+              </div>
+            </div>
+            <h4 class="text-lg font-semibold text-indigo-800">Faza 4: Utrka</h4>
+            <p class="mt-2 text-sm text-gray-700">Smanjenje opterećenja (tapering), oporavak i mentalna priprema za dan utrke.</p>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="flex flex-col sm:flex-row items-center justify-center mt-10 pt-6 border-t border-gray-200 space-y-4 sm:space-y-0 sm:space-x-4">
+        @if (saveMessage()) {
+          <div class="bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded relative w-full text-center sm:absolute sm:bottom-full sm:mb-2" role="status">
+            {{ saveMessage() }}
+          </div>
+        }
+        <button (click)="saveAndExportPlan()"
+                class="w-full sm:w-auto flex justify-center py-3 px-6 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition duration-150 ease-in-out">
+          Spremi ili Izvezi Plan (PDF)
+        </button>
+        <button (click)="exportAsText()"
+                class="w-full sm:w-auto flex justify-center py-3 px-6 border border-transparent rounded-md shadow-sm text-lg font-medium text-gray-800 bg-gray-200 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 transition duration-150 ease-in-out">
+          Izvezi kao Tekst
+        </button>
+      </div>
+    </div>
+  }
+</div>
